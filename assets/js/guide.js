@@ -58,7 +58,7 @@
   if (foot && head && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (en) {
       head.classList.toggle('is-hidden', en[0].isIntersecting && en[0].intersectionRect.top < 80);
-    }, { rootMargin: '0px 0px -' + (window.innerHeight - 70) + 'px 0px' }).observe(foot);
+    }, { rootMargin: '0px 0px -' + Math.max(0, window.innerHeight - 70) + 'px 0px' }).observe(foot);
   }
 
   if (!hs) return;
