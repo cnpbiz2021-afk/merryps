@@ -375,6 +375,41 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-size: 12.5px; line-height: 1.75; color: var(--muted);
 }
 
+
+/* ---------- Photos ---------- */
+
+/* 가로 트랙 안의 사진 패널 (레퍼런스의 풀하이트 이미지 칸) */
+.panel--photo { margin: 0; padding: 0; position: relative; overflow: hidden; }
+.panel--photo img { width: 100%; height: 100%; object-fit: cover; }
+.panel--photo::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+  background: linear-gradient(0deg, rgba(20, 18, 15, .5), rgba(20, 18, 15, 0));
+  pointer-events: none;
+}
+.panel--photo figcaption {
+  position: absolute; left: 20px; bottom: 18px; color: #fff; z-index: 1;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .3);
+}
+.js-h .panel--photo { width: clamp(560px, 48vw, 880px); padding: 0; }
+.js-h .panel--photo figcaption { left: 28px; bottom: 64px; }
+
+/* 의료진 섹션 왼쪽 열의 작은 사진 */
+.side-fig { margin: 36px 0 0; max-width: 380px; }
+.side-fig img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 70% 50%; }
+.side-fig figcaption { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+
+/* 위치 안내 배경 이미지 띠 */
+.place-band { position: relative; min-height: min(78vh, 760px); display: flex; align-items: flex-end; overflow: hidden; color: #fff; }
+.place-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; }
+.place-band::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(0deg, rgba(15, 58, 42, .88) 0%, rgba(15, 58, 42, .5) 30%, rgba(15, 58, 42, 0) 62%),
+              linear-gradient(90deg, rgba(15, 58, 42, .35), rgba(15, 58, 42, 0) 50%);
+}
+.place-band__text { position: relative; z-index: 2; padding: 0 var(--pad-x) clamp(32px, 4vw, 56px); max-width: 900px; }
+.place-band__addr { font-size: clamp(26px, 2.5vw, 40px); line-height: 1.25; letter-spacing: -0.04em; font-weight: 500; }
+.place-band__text .label { opacity: .85; margin-bottom: 14px; }
+
 /* ---------- Footer ---------- */
 
 .site-foot { background: var(--green); color: var(--green-ink); padding: 64px var(--pad-x) 40px; }
@@ -411,6 +446,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .panel--image { padding: 0; }
   .panel--image img { width: 100%; max-height: 80svh; object-fit: cover; }
   .panel--card { border-top: 0; padding-top: 18px; padding-bottom: 32px; }
+  .panel--photo { border-top: 0; }
+  .panel--photo img { height: auto; aspect-ratio: 4 / 3; }
+  .side-fig { max-width: none; }
+  .place-band { min-height: 64svh; }
+  .place-band::before { background: linear-gradient(0deg, rgba(15, 58, 42, .85) 0%, rgba(15, 58, 42, .35) 55%, rgba(15, 58, 42, .1) 100%); }
   .hub-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; }
   .panel--card.is-doctor { display: none; }   /* 세로 화면에선 바로 아래 의료진 소개와 겹치므로 숨김 */
   .note { margin-top: 24px; }
