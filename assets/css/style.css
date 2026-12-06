@@ -412,6 +412,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .panel--image img { width: 100%; max-height: 80svh; object-fit: cover; }
   .panel--card { border-top: 0; padding-top: 18px; padding-bottom: 32px; }
   .hub-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; }
+  .panel--card.is-doctor { display: none; }   /* 세로 화면에선 바로 아래 의료진 소개와 겹치므로 숨김 */
   .note { margin-top: 24px; }
 
   .section-grid { grid-template-columns: 1fr; }
