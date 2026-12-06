@@ -6,6 +6,29 @@
   var head = document.querySelector('.site-head');
   var foot = document.querySelector('.site-foot');
 
+  /* 항상 첫 화면(히어로)부터 시작:
+     - 새로고침해도 이전 스크롤 위치를 복원하지 않음
+     - 페이지 안 이동 링크(#의료진 등)는 주소창에 #을 남기지 않음 → 공유·재방문 시 맨 위에서 시작 */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function cleanHash() {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  }
+  window.addEventListener('pageshow', function (e) {
+    if (location.hash) setTimeout(cleanHash, 60);          /* 다른 페이지에서 #의료진 등으로 들어온 경우: 이동 후 주소 정리 */
+    else if (!e.persisted) window.scrollTo(0, 0);
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href*="#"]');
+    if (!a || a.target === '_blank') return;
+    var url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || !url.hash) return;
+    var t = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!t || (hs && hs.contains(t) && root.classList.contains('js-h'))) return; /* 가로 트랙 안은 아래에서 처리 */
+    e.preventDefault();
+    t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    cleanHash();
+  });
+
   /* 모바일 메뉴 */
   var burger = document.querySelector('.burger');
   var mnav = document.getElementById('mobile-nav');
@@ -106,14 +129,16 @@
   function hash() {
     if (!location.hash) return;
     var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (t && track.contains(t)) goPanel(t, false);
+    if (!t) return;
+    if (track.contains(t)) goPanel(t, false);
+    else t.scrollIntoView({ block: 'start' });   /* 가로 영역 높이 계산 후 다시 정확히 이동 */
   }
   window.addEventListener('hashchange', hash);
   track.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
     if (!a || !on) return;
     var t = document.getElementById(a.getAttribute('href').slice(1));
-    if (t && track.contains(t)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); goPanel(t, true); }
+    if (t && track.contains(t)) { e.preventDefault(); cleanHash(); goPanel(t, true); }
   });
 
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
