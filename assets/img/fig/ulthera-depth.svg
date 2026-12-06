@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="울쎄라 깊이별 초음파 초점 모식도">
+  <style>text{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:13px;fill:#111;letter-spacing:-.3px} .s{font-size:11px;fill:#5f5850}</style>
+  <!-- 층 -->
+  <rect x="20" y="90" width="360" height="24" fill="#e5ddd6"/>
+  <rect x="20" y="114" width="360" height="110" fill="#d9cfc5"/>
+  <rect x="20" y="224" width="360" height="130" fill="#e5ddd6"/>
+  <rect x="20" y="354" width="360" height="40" fill="#cfc3b7"/>
+  <rect x="20" y="394" width="360" height="80" fill="#d9cfc5"/>
+  <g stroke="#111" stroke-width=".8"><path d="M20 90H380M20 114H380M20 224H380M20 354H380M20 394H380M20 474H380"/></g>
+  <!-- 트랜스듀서 -->
+  <rect x="150" y="30" width="200" height="44" rx="6" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="196" y="57">초음파 트랜스듀서</text>
+  <!-- 빔과 초점 -->
+  <g stroke="#0f3a2a" stroke-width=".7" opacity=".55">
+    <path d="M190 74 L 210 140 M 230 74 L 210 140"/>
+    <path d="M250 74 L 265 196 M 280 74 L 265 196"/>
+    <path d="M300 74 L 320 372 M 340 74 L 320 372"/>
+  </g>
+  <g fill="#0f3a2a">
+    <ellipse cx="210" cy="140" rx="5" ry="3"/><ellipse cx="265" cy="196" rx="5" ry="3"/><ellipse cx="320" cy="372" rx="6" ry="3.5"/>
+  </g>
+  <!-- 라벨 -->
+  <text x="30" y="107">표피</text>
+  <text x="30" y="172">진피</text>
+  <text x="30" y="292">피하지방</text>
+  <text x="30" y="378">근막(SMAS)</text>
+  <text x="30" y="438">근육</text>
+  <text x="120" y="144" class="s">1.5mm</text>
+  <text x="175" y="200" class="s">3.0mm</text>
+  <text x="235" y="376" class="s">4.5mm</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="비중격만곡증 모식도">
+  <g fill="none" stroke="#111" stroke-width="2" stroke-linecap="round">
+    <path d="M100 450 C 95 300, 120 140, 196 64"/><path d="M300 450 C 305 300, 280 140, 204 64"/>
+    <path d="M196 64 Q 200 58 204 64"/><path d="M100 450 L 300 450"/>
+    <path d="M200 66 C 200 150, 236 220, 238 290 S 196 390, 200 448" stroke-width="4"/>
+    <ellipse cx="127" cy="232" rx="18" ry="30"/><ellipse cx="273" cy="232" rx="18" ry="30"/>
+    <ellipse cx="129" cy="368" rx="27" ry="44"/><ellipse cx="271" cy="368" rx="27" ry="44"/>
+  </g>
+  <path d="M176 432 L 176 150" stroke="#0f3a2a" stroke-width="2" stroke-dasharray="5 6"/>
+</svg>

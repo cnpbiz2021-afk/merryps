@@ -5,6 +5,7 @@
   var hs = document.querySelector('[data-hscroll]');
   var head = document.querySelector('.site-head');
   var foot = document.querySelector('.site-foot');
+  var goPanelRef = null;   /* 가로 트랙 이동 함수(아래에서 연결) */
 
   /* 항상 첫 화면(히어로)부터 시작:
      - 새로고침해도 이전 스크롤 위치를 복원하지 않음
@@ -23,7 +24,11 @@
     var url = new URL(a.href, location.href);
     if (url.pathname !== location.pathname || !url.hash) return;
     var t = document.getElementById(decodeURIComponent(url.hash.slice(1)));
-    if (!t || (hs && hs.contains(t) && root.classList.contains('js-h'))) return; /* 가로 트랙 안은 아래에서 처리 */
+    if (!t) return;
+    if (hs && hs.contains(t) && root.classList.contains('js-h')) {   /* 가로 트랙 안 목적지(성형·피부 등) */
+      if (!goPanelRef || hs.contains(a)) return;                    /* 트랙 안 링크는 아래 핸들러가 처리 */
+      e.preventDefault(); cleanHash(); goPanelRef(t, true); return;
+    }
     e.preventDefault();
     t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     cleanHash();
@@ -106,6 +111,8 @@
     var x = Math.min(dist, p.offsetLeft - (panels.indexOf(p) === 0 ? 0 : 0));
     window.scrollTo({ top: top() + x, behavior: smooth ? 'smooth' : 'auto' });
   }
+
+  goPanelRef = goPanel;
 
   function step(d) {
     var x = Math.min(dist, Math.max(0, window.scrollY - top()));

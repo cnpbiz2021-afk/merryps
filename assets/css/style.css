@@ -149,12 +149,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .mobile-nav {
   position: fixed; inset: 0; z-index: 60; background: var(--bg);
-  padding: 96px var(--pad-x) 40px; display: none;
+  padding: 80px var(--pad-x) 40px; display: none; overflow-y: auto; overscroll-behavior: contain;
 }
 .mobile-nav.is-open { display: block; }
-.mobile-nav a { display: block; font-size: 30px; letter-spacing: -0.04em; line-height: 1.5; font-weight: 500; }
+.mobile-nav a { display: block; font-size: 25px; letter-spacing: -0.04em; line-height: 1.5; font-weight: 500; }
 .mobile-nav .close { position: absolute; top: 18px; right: var(--pad-x); font-size: 13px; }
 .mobile-nav p { margin-top: 32px; }
+.mobile-nav .mnav-group { margin: 26px 0 4px; font-size: 11.5px; opacity: .6; }
 
 /* ---------- Horizontal guide (desktop) ---------- */
 /* 콘텐츠는 문서 순서대로 HTML에 존재 → 검색엔진·AI 크롤러·스크린리더는 그대로 읽음.
@@ -200,6 +201,23 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .card:hover .card-fig--product img { transform: scale(1.025); }
 .js-h .panel--figure { width: clamp(420px, 34vw, 560px); justify-content: center; }
 .js-h .panel--end { width: clamp(380px, 30vw, 480px); justify-content: flex-end; }
+
+/* 성형 / 피부 파트 표지 */
+.panel--part { background: var(--bg-2); display: flex; flex-direction: column; }
+.panel--part-skin { background: var(--bg-3); }
+.js-h .panel--part { width: clamp(380px, 30vw, 500px); justify-content: flex-end; }
+.part-title { font-size: clamp(64px, 7.4vw, 128px); line-height: 1; letter-spacing: -0.06em; font-weight: 600; margin: 18px 0 26px; }
+.part-intro { max-width: 30em; font-size: 16px; line-height: 1.75; }
+.part-links { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.part-links li { border-bottom: 1px solid var(--line); }
+.part-links a { display: flex; gap: 18px; align-items: baseline; padding: 13px 0; font-size: 19px; font-weight: 500; letter-spacing: -0.035em; }
+.part-links a span { font-size: 12px; letter-spacing: .06em; opacity: .6; min-width: 2.4em; }
+.part-links a:hover { color: var(--green); }
+
+/* 모식도(SVG) 카드 */
+.card-fig--svg { display: grid; place-items: center; padding: 8% 10%; }
+.card-fig--svg img { object-fit: contain; }
+.card:hover .card-fig--svg img { transform: scale(1.025); }
 .js-h .panel + .panel--text,
 .js-h .panel + .panel--wide { border-left: 1px solid var(--line); }
 
@@ -419,7 +437,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .foot-brand p small { display: block; font-size: 11px; letter-spacing: .1em; font-weight: 500; text-transform: uppercase; opacity: .75; margin-top: 4px; }
 .site-foot address { font-style: normal; font-size: 14px; line-height: 1.95; opacity: .9; }
 .site-foot address span + span::before { content: ""; display: inline-block; width: 1.4em; }
-.foot-nav { font-size: 14px; line-height: 2; text-align: right; }
+.foot-nav { font-size: 14px; line-height: 2; display: grid; grid-template-columns: repeat(3, auto); gap: 0 40px; }
+.foot-h { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin-bottom: 6px; }
 .foot-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .copy { max-width: 1440px; margin: 40px auto 0; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; opacity: .65; }
 
@@ -459,7 +478,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .section-grid > header { position: static; }
   .doctors, .info-grid, .related { grid-template-columns: 1fr; }
   .foot-inner { grid-template-columns: 1fr; gap: 28px; }
-  .foot-nav { text-align: left; }
+  .foot-nav { justify-content: start; }
+  .panel--part { padding-bottom: 48px; }
+  .part-title { font-size: clamp(56px, 14vw, 96px); }
 }
 
 @media (max-width: 600px) {
@@ -472,6 +493,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .site-foot address span + span::before { content: none; }
   .site-foot address span { display: block; }
   .site-foot address br { display: none; }
+  .foot-nav { grid-template-columns: 1fr 1fr; gap: 20px 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -486,3 +508,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* 페이지 안 이동 시 고정 헤더에 제목이 가려지지 않게 */
 [id] { scroll-margin-top: calc(var(--head-h) + 8px); }
+
+/* 잘리지 않은 제품 컷(울쎄라 등) — 아래 흐림 없이 */
+.panel--product.is-full img, .card-fig--product.is-full img { -webkit-mask-image: none; mask-image: none; }
+.panel--product.is-full { padding-top: calc(var(--head-h) + 24px); padding-bottom: 40px; }
+/* 제품 사진 카드 — 상자와 주사기가 함께 보이도록 */
+.card-fig--photo img { object-position: 50% 100%; }
+.card-fig--product, .card-fig--svg { grid-template-rows: 100%; grid-template-columns: 100%; }
+.card-fig--product img, .card-fig--svg img { object-fit: contain; width: 100%; height: 100%; min-height: 0; }
+/* 파트 제목 옆 보조 영문(beauty / anti-aging) */
+.part-sub { font-size: clamp(15px, 1.25vw, 20px); font-weight: 400; letter-spacing: 0; opacity: .45; margin-left: .35em; vertical-align: .15em; white-space: nowrap; }
